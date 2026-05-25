@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>풋볼 유니폼 모아보기</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Football Kit Finder</p>
+        <h1>풋볼 유니폼 모아보기</h1>
+      </div>
+      <div class="summary" aria-label="사이트 요약">
+        <span id="siteCount">0개 사이트</span>
+        <span id="productCount">0개 상품</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="controls" aria-label="목록 필터">
+        <label class="search">
+          <span>검색</span>
+          <input id="searchInput" type="search" placeholder="팀, 브랜드, 상품명" />
+        </label>
+        <div class="chips" id="siteChips" aria-label="사이트 선택"></div>
+      </section>
+
+      <section class="notice">
+        <strong>업데이트 기준</strong>
+        2026년 5월 17일 검색 가능한 공개 페이지 기준입니다. 상품명, 가격, 품절 여부는 각 판매처에서 바뀔 수 있습니다.
+      </section>
+
+      <section id="siteSections" class="site-sections" aria-live="polite"></section>
+    </main>
+
+    <template id="siteTemplate">
+      <section class="site-block">
+        <div class="site-head">
+          <div>
+            <p class="site-type"></p>
+            <h2></h2>
+          </div>
+          <div class="site-actions">
+            <a class="site-search-link" target="_blank" rel="noreferrer">원본 검색</a>
+            <a class="site-link" target="_blank" rel="noreferrer">사이트 열기</a>
+          </div>
+        </div>
+        <div class="status-message"></div>
+        <div class="product-grid"></div>
+      </section>
+    </template>
+
+    <template id="productTemplate">
+      <article class="product-card">
+        <div class="product-image">
+          <img loading="lazy" />
+          <span class="image-fallback">이미지를 불러올 수 없습니다</span>
+        </div>
+        <div class="product-body">
+          <p class="brand"></p>
+          <h3></h3>
+          <p class="meta"></p>
+          <div class="card-bottom">
+            <span class="price"></span>
+            <a target="_blank" rel="noreferrer">보기</a>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
